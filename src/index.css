@@ -1,0 +1,48 @@
+@import "tailwindcss";
+
+@font-face {
+	font-family: "DepartureMono";
+	src: url("/fonts/DepartureMono-Regular.woff2") format("woff2");
+}
+
+@theme {
+	--font-sans: "DepartureMono", monospace;
+	--font-mono: "DepartureMono", monospace;
+
+	--color-sidebar: #1c1b1b;
+	--color-surface: #121212;
+	--color-muted: #282727;
+	--color-primary: #bb86fc;
+	--color-secondary: #fec931;
+	--color-red: #f07178;
+
+	--text-xxs: 10px;
+}
+
+body {
+	@apply text-white;
+}
+
+.direction-rtl {
+	direction: rtl;
+}
+
+.direction-ltr {
+	direction: ltr;
+}
+
+.direction-rtl::-webkit-scrollbar {
+	width: 10px;
+}
+
+.direction-rtl::-webkit-scrollbar-track {
+	border-left: 6px solid transparent;
+	background-clip: padding-box;
+}
+
+.direction-rtl::-webkit-scrollbar-thumb {
+	border: 2px solid transparent;
+	background-clip: padding-box;
+	background-color: var(--color-muted);
+	border-radius: 4px;
+}
