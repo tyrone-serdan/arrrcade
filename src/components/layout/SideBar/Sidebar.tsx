@@ -1,6 +1,7 @@
 import type { Game } from "../../../types/game";
 import { SidebarItem } from "./SidebarItem";
-import { Button } from "../../common/Button";
+import { AddGameButton } from "./AddGameButton";
+import { SettingsButton } from "./SettingsButton";
 
 interface SidebarProps {
 	games: Game[];
@@ -38,18 +39,8 @@ export function Sidebar({ games, selectedId, onSelect }: SidebarProps) {
 				className="absolute bottom-0 left-0 right-0 bg-sidebar p-3 z-10 text-xxs
 				flex flex-row justify-evenly"
 			>
-				<Button
-					name="Add"
-					onClick={() => {
-						return;
-					}}
-				/>
-				<Button
-					name="Settings"
-					onClick={() => {
-						return;
-					}}
-				/>
+				<AddGameButton />
+				<SettingsButton />
 			</div>
 		</div>
 	);
