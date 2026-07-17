@@ -8,7 +8,7 @@ export function SettingsButton() {
 	return (
 		<>
 			<Button name="Settings" onClick={() => setIsOpen(true)} />
-			<Modal isOpen={isOpen} onClose={() => setIsOpen(false)}>
+			<Modal isOpen={isOpen} onClose={() => setIsOpen(false)} title="Settings">
 				<p className="text-white">Settings</p>
 			</Modal>
 		</>
