@@ -1,6 +1,7 @@
-import { app, BrowserWindow } from "electron";
+import { app, BrowserWindow, ipcMain } from "electron";
 import { fileURLToPath } from "node:url";
 import path from "node:path";
+import Store from "electron-store";
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 process.env.APP_ROOT = path.join(__dirname, "..");
@@ -23,6 +24,13 @@ process.env.VITE_PUBLIC = VITE_DEV_SERVER_URL
 	: RENDERER_DIST;
 
 let win: BrowserWindow | null;
+const userSettings = new Store({
+	defaults: {
+		gameFolders: [],
+		scanOnStartup: false,
+		steamGridDbKey: "",
+	},
+});
 
 function createWindow() {
 	const minWidth = 1024;
@@ -60,4 +68,11 @@ app.on("activate", () => {
 	}
 });
 
-app.whenReady().then(createWindow);
+app.whenReady().then(() => {
+	ipcMain.handle("store:get", (_event, key: string) => userSettings.get(key));
+	ipcMain.handle("store:set", (_event, key: string, value: unknown) =>
+		userSettings.set(key, value),
+	);
+
+	createWindow();
+});
