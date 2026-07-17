@@ -18,7 +18,7 @@ function colorIfFavorite(favorite: boolean) {
 
 export function SidebarItem({ name, selected, favorited, onClick }: ItemProps) {
 	return (
-		<li className="py-1.5 last:mb-10">
+		<li className="py-1.5 last:mb-7">
 			<button onClick={onClick}>
 				<span
 					className={`
